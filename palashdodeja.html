@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Plan Suggestion for Palash</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- html2pdf Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #090a0f;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --korea-pink: #f472b6;
+            --india-blue: #60a5fa;
+            --gold: #fbbf24;
+            --marketing-purple: #a78bfa;
+            --corp-green: #10b981;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.1), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(244, 114, 182, 0.1), transparent 30%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(to right, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header-actions { flex-direction: column; text-align: center; gap: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        .stage-label {
+            display: block;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
+            font-size: 0.8rem;
+        }
+
+        .flow-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .flow-card:hover { border-color: rgba(255,255,255,0.2); }
+
+        .recommended-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #000;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .metric {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid var(--india-blue);
+        }
+        .metric.korea { border-left-color: var(--korea-pink); }
+        .metric.success { border-left-color: var(--corp-green); }
+        .metric.marketing { border-left-color: var(--marketing-purple); }
+
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { margin-bottom: 8px; position: relative; padding-left: 20px; font-size: 0.85rem; }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--corp-green); font-weight: bold; }
+
+        .arrow { text-align: center; font-size: 2rem; color: var(--glass-border); margin: 10px 0; }
+
+        .pdf-container { background: #090a0f !important; }
+
+        .highlight-box {
+            border: 1px dashed var(--corp-green);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: rgba(16, 185, 129, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="content-to-pdf">
+    <div class="header-actions" data-html2canvas-ignore="true">
+        <div>
+            <h1>Career Plan Suggestion for Palash</h1>
+            <p style="color: var(--text-muted);">From High School to D2C Beauty Founder & Marketing Lead</p>
+        </div>
+        <button class="btn-download" onclick="generatePDF()">Download PDF</button>
+    </div>
+
+    <div class="stage-label">Stage 1: High School (Class 11 & 12)</div>
+    <div class="grid-2">
+        <div class="flow-card">
+            <h4>Option A: Stay in Nigeria (CBSE)</h4>
+            <div class="metric">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">CURRICULUM</span>
+                <span style="font-weight: 700;">Indian International School / CBSE</span>
+            </div>
+            <p style="font-size: 0.8rem;">Stay with family while following the Indian CBSE syllabus. Provides direct equivalence for Indian college admissions without relocation stress.</p>
+        </div>
+        <div class="flow-card" style="border-color: var(--gold);">
+            <div class="recommended-badge">⭐ High-Score Strategy</div>
+            <h4>Option B: HSC Board (Remote Entry)</h4>
+            <div class="metric">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">CURRICULUM</span>
+                <span style="font-weight: 700;">Maharashtra Board (HSC)</span>
+            </div>
+            <p style="font-size: 0.8rem;">
+                Enrolled in HSC but studying in Nigeria. Only travel to India for final exams. 
+                <br><br>
+                <strong>Advantage:</strong> HSC allows for higher scoring potential (90%+) with relatively lower pressure compared to IB/CBSE, making her a top candidate for the <strong>Korea GKS Scholarship</strong>.
+            </p>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage-label">Stage 2: Undergraduate (Cosmetic Science)</div>
+    <div class="grid-2">
+        <div class="flow-card">
+            <h4>🎓 India: ICT / NMIMS Mumbai</h4>
+            <div class="metric">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">ADMISSION TYPE</span>
+                <span style="font-weight: 700;">NRI Quota / DASA</span>
+            </div>
+            <ul class="checklist">
+                <li>B.Tech in Cosmetic Technology.</li>
+                <li>World-class ROI ($3k-$5k/year).</li>
+                <li>Strategic hub for Indian beauty manufacturing (Nykaa, Sugar).</li>
+            </ul>
+        </div>
+        <div class="flow-card" style="border-color: var(--korea-pink);">
+            <div class="recommended-badge">⭐ Recommended Global Entry</div>
+            <h4>🎓 Korea: Konkuk / Korea University</h4>
+            <div class="metric korea">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">SCHOLARSHIP (GKS)</span>
+                <span style="font-weight: 700; color: #10b981;">Fully Funded + Monthly Stipend</span>
+            </div>
+            <ul class="checklist">
+                <li>Ground zero for K-Beauty "Glass Skin" innovation.</li>
+                <li>Global prestige in formulation and packaging design.</li>
+                <li>Requires 1-year language immersion (TOPIK Level 3).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage-label">Stage 3: Corporate Mastery (2-3 Years)</div>
+    <div class="glass-card" style="border-color: var(--corp-green);">
+        <div class="recommended-badge" style="background: var(--corp-green); color: white;">Mandatory Professional Phase</div>
+        <h3 style="margin-top: 0; color: var(--corp-green);">The Corporate "Insider" Gap</h3>
+        <p style="color: var(--text-main); font-size: 0.9rem;">
+            Before jumping into an MBA or a Startup, Palash must spend <strong>2 to 3 years</strong> working for a global beauty conglomerate (L'Oréal, Estée Lauder, Unilever, or Shiseido).
+        </p>
+        <div class="grid-2">
+            <div class="metric success">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">ROLES TO TARGET</span>
+                <span style="font-weight: 700;">R&D Formulator or Product Development Associate</span>
+            </div>
+            <ul class="checklist">
+                <li>Understand <strong>Supply Chain</strong> (Where do chemicals come from?).</li>
+                <li>Learn <strong>Regulatory Compliance</strong> (How to get FDA/EU approval?).</li>
+                <li>Observe <strong>Consumer Behavior</strong> on a global scale.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage-label">Stage 4: Post-Graduation & Entrepreneurship</div>
+    <div class="grid-2">
+        <div class="flow-card" style="border-color: var(--marketing-purple);">
+            <h4>Option A: Specialized MBA</h4>
+            <div class="metric marketing">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">DESTINATION</span>
+                <span style="font-weight: 700;">ESSEC (France) / INSEAD / ISB</span>
+            </div>
+            <p style="font-size: 0.8rem;">Specializing in <strong>Luxury Brand Management</strong>. Use corporate experience to secure top-tier admission and transition to C-Suite leadership.</p>
+        </div>
+        <div class="flow-card" style="border-color: var(--gold);">
+            <div class="recommended-badge">⭐ Ultimate Goal</div>
+            <h4>Option B: D2C Cosmetic Startup</h4>
+            <div class="metric">
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">BUSINESS MODEL</span>
+                <span style="font-weight: 700;">AI-Driven Personalized Beauty</span>
+            </div>
+            <p style="font-size: 0.8rem;">Launch her own brand using her <strong>Science degree</strong> + <strong>Corporate experience</strong> + <strong>built-in Instagram audience</strong>. Full creative and financial control.</p>
+        </div>
+    </div>
+
+    <!-- Korea Playbook -->
+    <div class="glass-card" style="border-color: var(--korea-pink); margin-top: 40px;">
+        <h2 style="color: var(--korea-pink);">Korea Playbook: Admission Roadmap</h2>
+        <div class="grid-2">
+            <div>
+                <h3>🏆 Global Korea Scholarship (GKS)</h3>
+                <ul class="checklist">
+                    <li><strong>Academic Record:</strong> Target 90% in HSC (Option B).</li>
+                    <li><strong>Language:</strong> Start learning Basic Korean in 11th Grade.</li>
+                    <li><strong>SOP:</strong> Frame herself as a "Scientific Bridge" between Africa, India, and Korea.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>💰 Self-Funded Entry</h3>
+                <ul class="checklist">
+                    <li><strong>Tuition:</strong> $5,000 - $8,000 per semester.</li>
+                    <li><strong>Proof of Funds:</strong> ~$20,000 bank statement required for Visa.</li>
+                    <li><strong>TOPIK:</strong> Level 3 required for direct entry into degree.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Beauty Playbook -->
+    <div class="glass-card">
+        <h2 style="color: #fff;">AI in Beauty (Business Use Cases)</h2>
+        <div class="grid-2">
+            <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px;">
+                <h4 style="margin-top: 0; color: var(--india-blue);">Generative Marketing</h4>
+                <p style="font-size: 0.8rem;">Using <strong>Canva Magic Media</strong> or <strong>Midjourney</strong> for high-end ad visual production without expensive photographers.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px;">
+                <h4 style="margin-top: 0; color: var(--korea-pink);">Trend Forecasting</h4>
+                <p style="font-size: 0.8rem;">Using <strong>ChatGPT/Claude</strong> to analyze social trends and ingredient popularity before formulating a new product batch.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generatePDF() {
+        const element = document.getElementById('content-to-pdf');
+        const opt = {
+            margin: 10,
+            filename: 'Palash_Career_Roadmap.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, backgroundColor: '#090a0f' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>
